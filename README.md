@@ -270,3 +270,12 @@ Tumble: a WEBGL primitive can be spun by hand — press Tumble in 3D in Properti
 Random colour: the 🎲 in the colour picker gives a usable vivid colour; Shift+click for raw random RGB, Alt+click to keep the hue and reroll only saturation and value.
 Language: the interface follows your device by default and falls back to English string by string. In a non-English interface, the Code lang cycler above the code panel translates the generated comments, and optionally the variable names this editor invents — never p5 function names.
 Output fidelity: the generated sketch is checked against the editor canvas pixel by pixel. A fill or stroke call is skipped only when the sketch has already set that exact value, so a white shape after a red one keeps its white, and closed bezier paths emit the curve that closes them rather than a straight line.
+
+## Search keywords (ignore)
+
+`p5js`, `creative-coding`, `visual-editor`, `canvas-to-code`, `drawing-app`, `shape-designer`,
+`code-generation`, `javascript`, `html5-canvas`, `single-file`, `browser-based`, `no-build-step`,
+`offline-editor`, `vector-drawing`, `bezier-curves`, `freehand-drawing`, `pen-tool`, `shape-builder`,
+`pathfinder`, `pixel-art`, `color-picker`, `gradients`, `layers`, `layer-groups`,
+`grid-snapping`, `rulers`, `guides`, `png-export`, `json-projects`, `sketch-export`,
+`dom-elements`, `webgl`, `3d-primitives`, `typography`, `undo-redo`, `geometric-shapes`
