@@ -13,7 +13,7 @@ if u want a feature/change ask in issues i may just do it 😏
 
 - **In your browser:** https://eabusham2.github.io/visual-p5js-editor-canvas2code/
 - **Download it:** get `p5js-canvas2code.html` from the [latest release](https://github.com/Eabusham2/visual-p5js-editor-canvas2code/releases/latest). It is the whole editor in one file: open it in any browser, and it works offline.
-- In this repo the editor is `p5js-canvas2code.html`. `index.html` is the same file, so GitHub Pages opens the editor directly.
+- In this repo the editor is `p5js-canvas2code.html`. The website is served from the `gh-pages` branch.
 
 A new release is made automatically whenever the editor file changes on `main` (`.github/workflows/release.yml`).
 
