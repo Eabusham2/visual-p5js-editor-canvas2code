@@ -1,0 +1,38 @@
+name: Release
+
+# A new release, with the editor attached as p5js-canvas2code.html, every time that
+# file changes on main. It can also be run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - p5js-canvas2code.html
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day=$(date -u +%Y.%m.%d)
+          tag="v${day}.${GITHUB_RUN_NUMBER}"
+          subject=$(git log -1 --format=%s)
+          lines=$(wc -l < p5js-canvas2code.html | tr -d ' ')
+          notes=$(printf '%s\n\n%s\n\n%s' \
+            "The whole editor in one file: download **p5js-canvas2code.html** and open it in any browser. It works offline." \
+            "Latest change: ${subject}" \
+            "Built from ${GITHUB_SHA::7} (${lines} lines).")
+          gh release create "$tag" p5js-canvas2code.html \
+            --title "p5js-canvas2code ${day} (#${GITHUB_RUN_NUMBER})" \
+            --notes "$notes" \
+            --target "$GITHUB_SHA" \
+            --latest
